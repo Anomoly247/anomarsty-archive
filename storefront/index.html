@@ -22,18 +22,18 @@
   .sky .grid{
     position:absolute; inset:-30%;
     background:
-      linear-gradient(rgba(0,234,255,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,234,255,.08) 1px, transparent 1px);
+      linear-gradient(rgba(0,234,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,234,255,.04) 1px, transparent 1px);
     background-size:64px 64px;
-    animation:griddrift 16s ease-in-out infinite alternate, gridbreathe 4.1s ease-in-out infinite;
+    animation:griddrift 26s ease-in-out infinite alternate, gridbreathe 4.1s ease-in-out infinite;
   }
   .sky .grid2{
     position:absolute; inset:-30%;
     background:
-      linear-gradient(rgba(0,234,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,0,200,.04) 1px, transparent 1px);
+      linear-gradient(rgba(0,234,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,0,200,.02) 1px, transparent 1px);
     background-size:128px 128px;
-    animation:griddrift2 23s ease-in-out infinite alternate, gridbreathe 3.6s ease-in-out infinite;
+    animation:griddrift2 34s ease-in-out infinite alternate, gridbreathe 3.6s ease-in-out infinite;
   }
   .sky .shoot{
     position:absolute; width:130px; height:2px; border-radius:2px; opacity:0;
@@ -77,7 +77,7 @@
   }
   @keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
   @keyframes skybreathe{0%,100%{opacity:.75}50%{opacity:1}}
-  @keyframes gridbreathe{0%,100%{opacity:.55}50%{opacity:.95}}
+  @keyframes gridbreathe{0%,100%{opacity:.32}50%{opacity:.58}}
   @keyframes griddrift{
     0%{background-position:0 0, 0 0;}
     50%{background-position:64px 32px, 64px 32px;}
@@ -106,13 +106,25 @@
 
   /* ===== Header ===== */
   header{text-align:center; padding:14px 0 6px;}
-  header .hero-art{
-    width:min(880px,94vw); height:auto; display:block; margin:0 auto;
-    -webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%, #000 52%, transparent 76%);
-    mask-image:radial-gradient(ellipse 72% 78% at 50% 50%, #000 52%, transparent 76%);
-    animation:floaty 6.5s ease-in-out infinite;
-    filter:drop-shadow(0 0 26px rgba(0,234,255,.22));
+  .masthead{
+    display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap;
   }
+  .masthead .mh-logo{
+    height:102px; width:auto;
+    -webkit-mask-image:radial-gradient(ellipse 74% 88% at 50% 50%, #000 62%, transparent 98%);
+    mask-image:radial-gradient(ellipse 74% 88% at 50% 50%, #000 62%, transparent 98%);
+    animation:floaty 6.5s ease-in-out infinite;
+  }
+  .masthead .mh-coins{
+    height:102px; width:102px; object-fit:cover;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 55%, transparent 74%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 55%, transparent 74%);
+    animation:floaty 5.7s ease-in-out infinite reverse;
+  }
+  .masthead .mh-text{text-align:left;}
+  .masthead .mh-name{font-size:clamp(1.55rem,4.4vw,2.15rem); font-weight:700; color:#fff; line-height:1.1;}
+  .masthead .mh-sub{color:var(--cyan); letter-spacing:.38em; font-size:.82rem; font-weight:700; margin-top:5px;}
+  .masthead .mh-line{color:var(--gold); font-size:clamp(.98rem,2.6vw,1.12rem); margin-top:5px;}
   h1{
     color:var(--cyan); font-size:clamp(1.9rem,5.4vw,3.1rem); font-weight:800;
     letter-spacing:.04em; margin-top:10px;
@@ -129,7 +141,7 @@
   section>*:not(.shelf-bg){position:relative; z-index:1;}
   .shelf-bg{
     position:absolute; top:-30px; left:50%; transform:translateX(-50%);
-    width:min(920px,118vw); z-index:0; pointer-events:none; opacity:.24;
+    width:min(920px,118vw); z-index:0; pointer-events:none; opacity:.17;
   }
   .shelf-bg img{
     width:100%; height:auto; display:block;
@@ -239,7 +251,15 @@
 <main>
 
   <header>
-    <img class="hero-art" src="hero-cover.png" alt="AO Universe — Eliza's own cover art, the worlds of Anom Originals">
+    <div class="masthead">
+      <img class="mh-logo" src="header-logo.png" alt="Anom Originals — neon infinity logo">
+      <div class="mh-text">
+        <div class="mh-name">Anom Originals</div>
+        <div class="mh-sub">AO UNIVERSE</div>
+        <div class="mh-line">Oly Oly All Come Free!</div>
+      </div>
+      <img class="mh-coins" src="header-coins.png" alt="A cluster of Anom Coins">
+    </div>
     <h1>THE ANOM ORIGINALS STORE</h1>
     <p class="tagline">Mugs, bottles, coins &amp; support — made by Elizabeth Wood DBA Anom Originals, printed and shipped by Printful.</p>
     <p class="locked-line">Doing good is what we love. Sharing is how we win.</p>
