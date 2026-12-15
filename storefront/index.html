@@ -96,13 +96,19 @@
   .price{color:var(--gold); font-weight:700; font-size:1.06rem; margin-top:5px;}
   .note{color:var(--dim); font-size:.85rem; margin-top:4px;}
   .buy{
-    display:inline-block; margin-top:12px; min-height:48px; line-height:48px;
-    padding:0 34px; border-radius:999px; text-decoration:none; font-weight:800;
-    color:#001318; background:var(--cyan); letter-spacing:.03em;
-    box-shadow:0 0 16px rgba(0,234,255,.45);
+    display:inline-block; margin-top:12px; min-height:46px; line-height:46px;
+    padding:0 24px; border-radius:8px; text-decoration:none; font-weight:600;
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--gold); background:rgba(0,0,0,.35); letter-spacing:.12em;
+    border:1px solid var(--gold); box-shadow:none;
+    transition:border-color .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .buy:hover,.buy:focus-visible{
+    border-color:var(--cyan); color:var(--cyan);
+    box-shadow:0 0 10px rgba(0,234,255,.18);
   }
   .buy:active{transform:scale(.97);}
-  .buy.cashapp{padding:0 16px; font-size:.9rem; white-space:nowrap;}
+  .buy.cashapp{padding:0 18px; font-size:.88rem; white-space:nowrap;}
 
   /* Lead item (Tater) */
   .lead{
@@ -145,8 +151,8 @@
   .strip .col:nth-child(3){animation-duration:6.4s;}
   .strip h3{font-size:1.1rem; margin-bottom:6px;}
   .strip .qr{width:170px; height:auto; margin-top:16px; filter:drop-shadow(0 0 14px rgba(0,234,255,.3)); animation:breathe 3.9s ease-in-out infinite;}
-  .buy.magenta{background:var(--magenta); color:#1c0014; box-shadow:0 0 16px rgba(255,0,200,.45);}
-  .buy.gold{background:var(--gold); color:#191100; box-shadow:0 0 16px rgba(216,174,85,.45);}
+  .buy.magenta{background:rgba(0,0,0,.35); color:var(--gold); border-color:var(--gold); box-shadow:none;}
+  .buy.gold{background:rgba(0,0,0,.35); color:var(--gold); border-color:var(--gold); box-shadow:none;}
   .more-link{display:inline-block; margin-top:26px; color:var(--cyan); font-weight:700; font-size:1.05rem; text-decoration:none; min-height:48px; line-height:48px;}
   .more-link:hover{text-decoration:underline;}
 
